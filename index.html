@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Võ Động</title>
+  <meta name="claude:search" content="Trình xem 3D các đòn chiến lược và bài quyền Vovinam, áp lên nhiều nhân vật 3D. Chọn động tác, chọn mô hình, xoay camera, chỉnh tốc độ, soi gương. Giống một trình chiếu chuyển động võ thuật kiểu motion capture." />
+  <script type="module" crossorigin src="./assets/index-BASVXBiC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C8eZoayu.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <header>
+    <button id="btnList" title="Danh sách động tác">☰</button>
+    <div id="title"><b id="clipName">…</b><small id="clipGroup"></small></div>
+    <button id="btnLib" title="Thư viện mô hình">👤</button>
+  </header>
+  <div id="status"></div>
+  <footer>
+    <div class="row">
+      <button id="prev">⏮</button>
+      <button id="play">⏸</button>
+      <button id="next">⏭</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" />
+      <span id="time">0.0s</span>
+    </div>
+    <div class="row opts">
+      <label>Tốc độ <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label>
+      <label><input id="loop" type="checkbox" checked /> Lặp</label>
+      <label><input id="mirror" type="checkbox" /> Soi gương</label>
+      <label><input id="inplace" type="checkbox" /> Tại chỗ</label>
+      <label><input id="tpose" type="checkbox" checked /> Tự T-pose</label>
+    </div>
+    <div class="row opts">
+      <label title="Ghép chân của một thế tấn vào đòn tay">Tấn <select id="stance">
+        <option value="">Theo mẫu</option>
+        <option>Đinh tấn trái</option><option>Đinh tấn phải</option>
+        <option>Trung bình tấn</option>
+        <option>Xà tấn trái</option><option>Xà tấn phải</option>
+        <option>Quỵ tấn trái</option><option>Quỵ tấn phải</option>
+      </select></label>
+      <label>Camera <select id="cam">
+        <option value="free">Tự do</option>
+        <option value="follow">Theo mẫu</option>
+        <option value="fit">Vừa quãng di chuyển</option>
+      </select></label>
+      <label>Sân <select id="env">
+        <option value="dojo">Võ đường</option>
+        <option value="yard">Sân gạch</option>
+        <option value="grass">Bãi cỏ</option>
+        <option value="studio">Phòng tối</option>
+      </select></label>
+    </div>
+  </footer>
+  <aside id="list" class="hidden">
+    <input id="search" placeholder="Tìm động tác…" />
+    <div id="groups"></div>
+  </aside>
+  <aside id="lib" class="right hidden">
+    <div class="libhead">
+      <b>Mô hình</b>
+      <label class="btn add" title="Chọn mô hình từ máy (.glb .gltf .vrm .fbx) — sẽ được lưu vào Của tôi">＋ Từ máy<input id="file" type="file" multiple hidden /></label>
+    </div>
+    <input id="libSearch" placeholder="Tìm mô hình…" />
+    <div id="libBody"></div>
+  </aside>
+</body>
+</html>

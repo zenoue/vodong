@@ -1,0 +1,18 @@
+[
+ {
+  "file": "sk_neon.glb",
+  "name": "Neon Valorant",
+  "group": "Game",
+  "default": true
+ },
+ {
+  "file": "sk_omen.glb",
+  "name": "Omen Valorant",
+  "group": "Game"
+ },
+ {
+  "file": "sk_cypher.glb",
+  "name": "Cypher Valorant",
+  "group": "Game"
+ }
+]
